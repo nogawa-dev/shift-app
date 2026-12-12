@@ -3,5 +3,6 @@ __pycache__/
 venv/
 env/
 .env
+.pytest_cache/
 shift_data.csv
 users.csv

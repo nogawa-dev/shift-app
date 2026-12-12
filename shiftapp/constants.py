@@ -1,0 +1,18 @@
+"""アプリ全体で使う定数。文字列の直書きを避けるためにここへ集約する。"""
+
+ROLE_OWNER = 'owner'
+ROLE_ADMIN = 'admin'
+ROLE_USER = 'user'
+
+ROLES = (ROLE_OWNER, ROLE_ADMIN, ROLE_USER)
+MANAGER_ROLES = (ROLE_OWNER, ROLE_ADMIN)
+
+# shifts.status の値（DBにこの文字列で保存されている）
+STATUS_PENDING = '未確定'
+STATUS_CONFIRMED = '確定'
+
+DEFAULT_TIME_SLOTS = ['7:30-8:30', '8:00-9:00', '15:30-16:30', '17:30-18:30']
+
+SESSION_TIMEOUT_SECONDS = 30 * 60
+OTP_TTL_SECONDS = 10 * 60
+OTP_MAX_ATTEMPTS = 5
