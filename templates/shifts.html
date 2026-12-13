@@ -28,32 +28,30 @@
 <table>
     <thead>
         <tr>
-            <th>送信日時</th>
             <th>ユーザー名</th>
             <th>シフト希望日</th>
             <th>希望時間帯</th>
-            {% if role == 'admin' %}
-                <th>状態</th>
-            {% endif %}
+            <th>備考</th>
+            <th>状態</th>
         </tr>
     </thead>
     <tbody>
         {% for row in shifts %}
         <tr>
-            <td>{{ row[0] }}</td>
-            <td><b>{{ row[1] }}</b></td>
-            <td>{{ row[2] }}</td>
-            <td>{{ row[3] }}</td>
-            {% if role == 'admin' %}
-                <td>
-                    {% if row[5] == '未確定' %}
-                        <span class="status-pending">未確定</span>
-                    {% else %}
-                        <span class="status-confirmed">{{ row[5] }}</span>
-                    {% endif %}
-                </td>
-            {% endif %}
+            <td><b>{{ row.users.last_name if row.users and row.users.last_name else row.username }}</b></td>
+            <td>{{ row.shift_date }}</td>
+            <td>{{ row.time_slot }}</td>
+            <td>{{ row.memo or '' }}</td>
+            <td>
+                {% if row.status == '確定' %}
+                    <span class="status-confirmed">{{ row.status }}</span>
+                {% else %}
+                    <span class="status-pending">{{ row.status or '未確定' }}</span>
+                {% endif %}
+            </td>
         </tr>
+        {% else %}
+        <tr><td colspan="5" style="text-align: center; color: #6c757d;">提出されたシフトはまだありません。</td></tr>
         {% endfor %}
     </tbody>
 </table>

@@ -32,6 +32,10 @@
             <div style="background: #d4edda; color: #155724; padding: 15px; border-radius: 4px; margin-bottom: 20px; font-weight: bold;">{{ success }}</div>
         {% endif %}
 
+        {% if error %}
+            <div style="background: #f8d7da; color: #721c24; padding: 15px; border-radius: 4px; margin-bottom: 20px; font-weight: bold;">{{ error }}</div>
+        {% endif %}
+
         <div style="background: #e9ecef; padding: 20px; border-radius: 8px; margin-top: 20px;">
             <form method="POST" style="display: flex; gap: 15px; align-items: center; flex-wrap: wrap;">
                 <input type="hidden" name="action" value="update_period">
